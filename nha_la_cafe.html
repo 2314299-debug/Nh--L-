@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Nhà Lá - Quán Café</title>
+  <meta name="description" content="Nhà Lá - Quán café ấm cúng, phong cách mộc mạc" />
+  <style>
+    :root{--bg:#f7f6f2;--card:#ffffff;--accent:#6b8e23;--muted:#6b6b6b;--shadow:0 8px 30px rgba(20,24,40,0.06)}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial;color:#222;background:var(--bg)}
+    .container{max-width:1000px;margin:0 auto;padding:20px}
+    header{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:56px;height:56px;background:linear-gradient(135deg,#fff7e6,#f0f0ea);border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--accent)}
+    h1{margin:0;font-size:20px}
+    nav{display:flex;gap:12px}
+    nav a{color:var(--muted);text-decoration:none;padding:8px;border-radius:8px}
+    nav a:hover{background:#fff}
+
+    .hero{display:grid;grid-template-columns:1fr 320px;gap:20px;align-items:center;margin-top:12px}
+    .hero-card{background:var(--card);padding:22px;border-radius:14px;box-shadow:var(--shadow)}
+    .hero h2{margin-top:0}
+    .btn{background:var(--accent);color:#fff;padding:10px 14px;border-radius:10px;border:none;cursor:pointer}
+    .muted{color:var(--muted)}
+
+    .menu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:18px}
+    .menu-item{background:var(--card);padding:12px;border-radius:12px;box-shadow:var(--shadow);display:flex;gap:12px;align-items:center}
+    .thumb{width:84px;height:84px;border-radius:8px;background:#f3f3f3;overflow:hidden}
+    .thumb img{width:100%;height:100%;object-fit:cover}
+    .price{font-weight:700}
+
+    .about{display:flex;gap:16px;margin-top:20px;align-items:center}
+    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+    .gallery img{width:100%;height:120px;object-fit:cover;border-radius:8px}
+
+    footer{margin-top:30px;padding:24px 0;color:var(--muted)}
+
+    @media (max-width:880px){.hero{grid-template-columns:1fr}.gallery{grid-template-columns:repeat(2,1fr)}.logo{width:48px;height:48px}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">NL</div>
+        <div>
+          <h1>Nhà Lá</h1>
+          <div class="muted">Quán café mộc — yên tĩnh & ấm cúng</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#menu">Thực đơn</a>
+        <a href="#about">Giới thiệu</a>
+        <a href="#contact">Liên hệ</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-card">
+        <h2>Chào mừng đến với Nhà Lá</h2>
+        <p class="muted">Không gian thiên nhiên, đồ uống thủ công, bánh ngọt tươi mỗi ngày. Thích hợp làm việc & tụ tập bạn bè.</p>
+        <div style="margin-top:12px;display:flex;gap:8px">
+          <button class="btn" onclick="scrollToSection('menu')">Xem thực đơn</button>
+          <button class="outline" style="padding:10px;border-radius:10px;border:1px solid rgba(0,0,0,0.06)" onclick="scrollToSection('contact')">Đặt chỗ</button>
+        </div>
+
+        <div style="margin-top:14px;color:var(--muted);font-size:14px">
+          <div><strong>Giờ mở cửa:</strong> 07:00 — 22:00</div>
+          <div><strong>Địa chỉ:</strong> 123 Đường X, Quận Y, Thành phố</div>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div style="background:linear-gradient(135deg,#fff,#f9fff4);padding:14px;border-radius:12px;box-shadow:var(--shadow)">
+          <strong>Ưu đãi hôm nay</strong>
+          <div class="muted">Giảm 10% đồ uống thứ 2 trong hóa đơn</div>
+        </div>
+        <div style="background:var(--card);padding:14px;border-radius:12px;box-shadow:var(--shadow);text-align:center">
+          <strong>Đặt bàn nhanh</strong>
+          <div class="muted">Gọi: +84 9xx xxx xxx</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="menu">
+      <h2 style="margin-top:22px">Thực đơn đặc trưng</h2>
+      <div class="menu-grid" id="menuGrid">
+        <!-- JS will populate -->
+      </div>
+    </section>
+
+    <section id="about" class="about">
+      <div style="flex:1">
+        <h3>Về Nhà Lá</h3>
+        <p class="muted">Nhà Lá được tạo nên từ tình yêu với đồ uống thủ công và không gian gần gũi thiên nhiên. Nội thất gỗ, cây xanh và nhạc nhẹ giúp bạn thư giãn.</p>
+        <ul class="muted">
+          <li>Nguyên liệu tươi, chọn lọc</li>
+          <li>Phục vụ thân thiện</li>
+          <li>Miễn phí Wi-Fi & ổ cắm</li>
+        </ul>
+      </div>
+      <div style="width:360px">
+        <div class="gallery">
+          <img src="https://images.unsplash.com/photo-1504754524776-8f4f37790ca0?auto=format&fit=crop&w=800&q=60" alt="">
+          <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=60" alt="">
+          <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=60" alt="">
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" style="margin-top:22px">
+      <h3>Liên hệ & Đặt chỗ</h3>
+      <div style="display:grid;grid-template-columns:1fr 320px;gap:16px;align-items:start">
+        <form id="bookingForm" style="background:var(--card);padding:14px;border-radius:12px;box-shadow:var(--shadow);">
+          <label class="muted">Họ tên<br><input required name="name" style="width:100%;padding:8px;margin-top:6px;border-radius:8px;border:1px solid #eee"></label>
+          <label class="muted">Số điện thoại<br><input required name="phone" style="width:100%;padding:8px;margin-top:6px;border-radius:8px;border:1px solid #eee"></label>
+          <label class="muted">Ngày & giờ<br><input required name="datetime" type="datetime-local" style="width:100%;padding:8px;margin-top:6px;border-radius:8px;border:1px solid #eee"></label>
+          <label class="muted">Ghi chú<br><textarea name="note" rows="3" style="width:100%;padding:8px;margin-top:6px;border-radius:8px;border:1px solid #eee"></textarea></label>
+          <div style="margin-top:10px;display:flex;gap:8px"><button class="btn" type="submit">Gửi yêu cầu</button><button type="reset" class="outline" style="padding:9px;border-radius:9px;border:1px solid rgba(0,0,0,0.06)">Làm lại</button></div>
+        </form>
+        <div style="background:var(--card);padding:14px;border-radius:12px;box-shadow:var(--shadow);">
+          <strong>Thông tin</strong>
+          <div class="muted" style="margin-top:8px">Địa chỉ: 123 Đường X, Quận Y</div>
+          <div class="muted">Điện thoại: +84 9xx xxx xxx</div>
+          <div class="muted" style="margin-top:6px">Giờ mở cửa: 07:00 — 22:00</div>
+          <div style="margin-top:12px"><iframe style="width:100%;height:160px;border:0;border-radius:8px" src="https://maps.google.com/maps?q=Hanoi&t=&z=13&ie=UTF8&iwloc=&output=embed" loading="lazy"></iframe></div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <div>&copy; 2025 Nhà Lá — Quán Café</div>
+        <div class="muted">Theo dõi: @nhala.coffee</div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Sample menu data
+    const menu = [
+      {id:1,name:'Cà phê phin',price:35000,img:'https://images.unsplash.com/photo-1509043239569-0a8f6b0f3a3b?auto=format&fit=crop&w=800&q=60'},
+      {id:2,name:'Cappuccino',price:55000,img:'https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=800&q=60'},
+      {id:3,name:'Latte',price:55000,img:'https://images.unsplash.com/photo-1521305916504-4a1121188589?auto=format&fit=crop&w=800&q=60'},
+      {id:4,name:'Cold Brew',price:60000,img:'https://images.unsplash.com/photo-1510627498534-cf7e9002facc?auto=format&fit=crop&w=800&q=60'},
+      {id:5,name:'Trà sen',price:45000,img:'https://images.unsplash.com/photo-1505577058444-a3dabf2a38c5?auto=format&fit=crop&w=800&q=60'},
+      {id:6,name:'Bánh mì sữa',price:32000,img:'https://images.unsplash.com/photo-1543779504-7f5a7e6b3fda?auto=format&fit=crop&w=800&q=60'}
+    ];
+
+    const menuGrid = document.getElementById('menuGrid');
+    function renderMenu(){
+      menuGrid.innerHTML='';
+      menu.forEach(m=>{
+        const el = document.createElement('div'); el.className='menu-item';
+        el.innerHTML=`<div class="thumb"><img src="${m.img}" alt="${m.name}"></div><div style="flex:1"><div style="font-weight:700">${m.name}</div><div class="muted">Đơn vị: ly</div><div class="price">${formatVND(m.price)}</div></div>`;
+        menuGrid.appendChild(el);
+      });
+    }
+    function formatVND(v){return v.toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.') + '₫'}
+    renderMenu();
+
+    function scrollToSection(id){document.getElementById(id).scrollIntoView({behavior:'smooth'})}
+
+    // Booking form submit (simulated)
+    document.getElementById('bookingForm').addEventListener('submit',e=>{
+      e.preventDefault(); const data = new FormData(e.target);
+      alert('Cảm ơn ' + data.get('name') + '\nYêu cầu đặt chỗ đã được gửi. Chúng tôi sẽ liên hệ sớm.');
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>
